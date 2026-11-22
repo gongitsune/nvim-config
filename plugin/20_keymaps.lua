@@ -39,6 +39,7 @@ vim.keymap.set("i", "<C-h>", "<Left>", { desc = "Move sursor left" })
 vim.keymap.set("i", "<C-j>", "<Down>", { desc = "Move sursor Down" })
 vim.keymap.set("i", "<C-k>", "<Up>", { desc = "Move sursor Right" })
 vim.keymap.set("i", "<C-l>", "<Right>", { desc = "Move sursor Up" })
+vim.keymap.set("i", "¬", "<M-l>", { desc = "replace macos option + l with ¬ to <M-l>", remap = true })
 
 vim.keymap.set("t", "JK", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
