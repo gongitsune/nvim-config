@@ -63,6 +63,13 @@ vim.o.iskeyword = "@,48-57,_,192-255,-" -- Treat dash as `word` textobject part
 -- possibly followed by punctuation (. or `)`) followed by at least one space".
 vim.o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]
 
+-- Additional filetypes
+vim.filetype.add({
+    extension = {
+        goose = "goose",
+    },
+})
+
 Config.later(function()
     vim.diagnostic.config({
         underline = true,
