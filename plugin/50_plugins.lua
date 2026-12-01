@@ -10,7 +10,6 @@ now_if_args(function()
 
     add({
         "https://github.com/nvim-treesitter/nvim-treesitter",
-        "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
         "https://github.com/neovim/nvim-lspconfig",
         "https://github.com/stevearc/conform.nvim",
         "https://github.com/saghen/blink.lib",
@@ -20,7 +19,23 @@ now_if_args(function()
         "https://github.com/saghen/blink.indent",
     })
 
-    -- Configure tree-sitter
+    -- Configure tree-sitter (main branch doesn't install parsers automatically).
+    -- lua, vim, vimdoc, markdown and query are bundled with Neovim.
+    require("nvim-treesitter").install({
+        "bash",
+        "c",
+        "cmake",
+        "cpp",
+        "javascript",
+        "json",
+        "python",
+        "rust",
+        "toml",
+        "tsx",
+        "typescript",
+        "vhdl",
+    })
+
     local ts_start = function(args)
         local ft = vim.bo[args.buf].filetype
         local lang = vim.treesitter.language.get_lang(ft)
@@ -60,7 +75,7 @@ now_if_args(function()
     })
     Config.new_autocmd("BufWritePre", "*", function(args)
         require("conform").format({ bufnr = args.buf })
-    end)
+    end, "Format on save")
 
     -- blink.nvim for autocomplete and signature help
     local cmp = require("blink.cmp")

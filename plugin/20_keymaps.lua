@@ -7,7 +7,6 @@ Config.leader_group_clues = {
     { mode = "n", keys = "<Leader>o", desc = "+Other" },
     { mode = "n", keys = "<Leader>s", desc = "+Session" },
 
-    { mode = "x", keys = "<Leader>g", desc = "+Git" },
     { mode = "x", keys = "<Leader>l", desc = "+Language" },
 }
 
@@ -41,7 +40,7 @@ vim.keymap.set("i", "<C-k>", "<Up>", { desc = "Move cursor up" })
 vim.keymap.set("i", "<C-l>", "<Right>", { desc = "Move cursor right" })
 if vim.fn.has("mac") == 1 then
     vim.keymap.set(
-        { "i", "n", "t", "v", "x" },
+        { "i", "n", "t", "v" },
         "¬",
         "<M-l>",
         { desc = "replace macos option + l with ¬ to <M-l>", remap = true }
@@ -103,18 +102,15 @@ nmap_leader("fs", pick_workspace_symbols_live, "Symbols workspace (live)")
 nmap_leader("fS", '<Cmd>Pick lsp scope="document_symbol"<CR>', "Symbols document")
 
 -- g is for 'Git'. Common usage:
-nmap_leader("gg", "<Cmd>terminal lazygit<CR>a", "Added diff")
+nmap_leader("gg", "<Cmd>terminal lazygit<CR>a", "Lazygit")
 
-vim.api.nvim_create_autocmd("TermClose", {
-    pattern = "*lazygit*",
-    callback = function(ev)
-        vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(ev.buf) then
-                MiniBufremove.delete(ev.buf)
-            end
-        end)
-    end,
-})
+Config.new_autocmd("TermClose", "*lazygit*", function(ev)
+    vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(ev.buf) then
+            MiniBufremove.delete(ev.buf)
+        end
+    end)
+end, "Close lazygit buffer on exit")
 
 -- l is for 'Language'. Common usage:
 nmap_leader("la", "<Cmd>lua vim.lsp.buf.code_action()<CR>", "Actions")

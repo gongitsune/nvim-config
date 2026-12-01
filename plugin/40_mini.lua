@@ -1,20 +1,10 @@
 local now, later, now_if_args = Config.now, Config.later, Config.now_if_args
 
 now(function()
-    vim.cmd("colorscheme catppuccin-nvim")
-
     require("mini.icons").setup({})
     later(MiniIcons.tweak_lsp_kind)
 
-    require("mini.notify").setup({
-        content = {
-            sort = function(notifications)
-                return vim.tbl_filter(function(notif)
-                    return not (notif.data.source == "lsp_progress" and notif.data.client_name == "pyright")
-                end, notifications)
-            end,
-        },
-    })
+    require("mini.notify").setup()
     require("mini.sessions").setup()
     require("mini.starter").setup()
     require("mini.statuscolumn").setup()
@@ -60,8 +50,8 @@ later(function()
         },
     })
 
-    require("mini.extra").setup()
     require("mini.pick").setup()
+    require("mini.ai").setup()
     require("mini.align").setup()
     require("mini.bracketed").setup()
     require("mini.comment").setup()
