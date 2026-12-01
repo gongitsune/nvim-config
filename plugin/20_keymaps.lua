@@ -39,7 +39,14 @@ vim.keymap.set("i", "<C-h>", "<Left>", { desc = "Move cursor left" })
 vim.keymap.set("i", "<C-j>", "<Down>", { desc = "Move cursor down" })
 vim.keymap.set("i", "<C-k>", "<Up>", { desc = "Move cursor up" })
 vim.keymap.set("i", "<C-l>", "<Right>", { desc = "Move cursor right" })
-vim.keymap.set("i", "¬", "<M-l>", { desc = "replace macos option + l with ¬ to <M-l>", remap = true })
+if vim.fn.has("mac") == 1 then
+    vim.keymap.set(
+        { "i", "n", "t", "v", "x" },
+        "¬",
+        "<M-l>",
+        { desc = "replace macos option + l with ¬ to <M-l>", remap = true }
+    )
+end
 
 vim.keymap.set("t", "JK", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
