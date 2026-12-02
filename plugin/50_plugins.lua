@@ -112,13 +112,7 @@ later(function()
 end)
 
 later(function()
-    -- mini-term.nvim (local development plugin): floating terminal + lazygit integration
-    local mini_term_path = vim.fn.expand("~/develop/mini-term.nvim")
-    if not vim.uv.fs_stat(mini_term_path) then
-        return
-    end
-    vim.opt.runtimepath:append(mini_term_path)
-    -- Startup plugin loading is already over, so source the command definitions manually
-    vim.cmd.runtime("plugin/mini-term.lua")
+    -- mini-term.nvim: floating terminal + lazygit integration
+    add({ { src = "https://github.com/gongitsune/mini-term.nvim", version = "main" } })
     require("mini-term").setup()
 end)

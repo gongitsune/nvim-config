@@ -32,6 +32,11 @@
       "rev": "7c33a797a5c0923e346cbedebe37bdea8f7ea160",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "mini-term.nvim": {
+      "rev": "a6334d0645bce802cfcf1df3be1583ac47a0ee8c",
+      "src": "https://github.com/gongitsune/mini-term.nvim",
+      "version": "'main'"
+    },
     "mini.nvim": {
       "rev": "f9ac12d7cbd2563cfc2cce9a8152fc8df2ad0d6f",
       "src": "https://github.com/nvim-mini/mini.nvim"
