@@ -113,18 +113,24 @@ Config.new_autocmd("TermClose", "*lazygit*", function(ev)
 end, "Close lazygit buffer on exit")
 
 -- l is for 'Language'. Common usage:
-nmap_leader("la", "<Cmd>lua vim.lsp.buf.code_action()<CR>", "Actions")
-nmap_leader("ld", "<Cmd>lua vim.diagnostic.open_float()<CR>", "Diagnostic popup")
 nmap_leader("lf", '<Cmd>lua require("conform").format()<CR>', "Format")
-nmap_leader("li", "<Cmd>lua vim.lsp.buf.implementation()<CR>", "Implementation")
-nmap_leader("lh", "<Cmd>lua vim.lsp.buf.hover()<CR>", "Hover")
-nmap_leader("ll", "<Cmd>lua vim.lsp.codelens.run()<CR>", "Lens")
-nmap_leader("lr", "<Cmd>lua vim.lsp.buf.rename()<CR>", "Rename")
-nmap_leader("lR", "<Cmd>lua vim.lsp.buf.references()<CR>", "References")
-nmap_leader("ls", "<Cmd>lua vim.lsp.buf.definition()<CR>", "Source definition")
-nmap_leader("lt", "<Cmd>lua vim.lsp.buf.type_definition()<CR>", "Type definition")
 
-xmap_leader("lf", '<Cmd>lua require("conform").format()<CR>', "Format selection")
+Config.new_autocmd("LspAttach", "*", function(ev)
+    local function map(lhs, rhs, desc)
+        vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = desc })
+    end
+    map("gd", vim.lsp.buf.definition, "Goto definition (LSP)")
+    map("gD", vim.lsp.buf.declaration, "Goto declaration (LSP)")
+    map("gr", vim.lsp.buf.references, "Goto references (LSP)")
+    map("gi", vim.lsp.buf.implementation, "Goto implementation (LSP)")
+    map("gy", vim.lsp.buf.type_definition, "Goto type definition (LSP)")
+    map("K", vim.lsp.buf.hover, "Hover (LSP)")
+
+    map("<Leader>lr", vim.lsp.buf.rename, "Rename (LSP)")
+    map("<Leader>ll", vim.lsp.codelens.run, "Lens (LSP)")
+    map("<Leader>la", vim.lsp.buf.code_action, "Actions (LSP)")
+    map("<Leader>ld", vim.diagnostic.open_float, "Diagnostic popup (LSP)")
+end, "Set LSP keymaps")
 
 -- o is for 'Other'. Common usage:
 nmap_leader("or", "<Cmd>lua MiniMisc.resize_window()<CR>", "Resize to default width")
