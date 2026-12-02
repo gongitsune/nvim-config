@@ -71,6 +71,7 @@ now_if_args(function()
             cpp = { "clang-format" },
             c = { "clang-format" },
             typescript = { "oxfmt" },
+            toml = { "tombi" },
         },
     })
     Config.new_autocmd("BufWritePre", "*", function(args)
@@ -113,6 +114,6 @@ end)
 
 later(function()
     -- mini-term.nvim: floating terminal + lazygit integration
-    add({ { src = "https://github.com/gongitsune/mini-term.nvim", version = "main" } })
+    add({ "https://github.com/gongitsune/mini-term.nvim" })
     require("mini-term").setup()
 end)

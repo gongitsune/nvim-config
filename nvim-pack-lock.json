@@ -34,8 +34,7 @@
     },
     "mini-term.nvim": {
       "rev": "a6334d0645bce802cfcf1df3be1583ac47a0ee8c",
-      "src": "https://github.com/gongitsune/mini-term.nvim",
-      "version": "'main'"
+      "src": "https://github.com/gongitsune/mini-term.nvim"
     },
     "mini.nvim": {
       "rev": "f9ac12d7cbd2563cfc2cce9a8152fc8df2ad0d6f",
