@@ -108,6 +108,7 @@ nmap_leader("fr", "<Cmd>Pick resume<CR>", "Resume")
 nmap_leader("fR", '<Cmd>Pick lsp scope="references"<CR>', "References (LSP)")
 nmap_leader("fs", pick_workspace_symbols_live, "Symbols workspace (live)")
 nmap_leader("fS", '<Cmd>Pick lsp scope="document_symbol"<CR>', "Symbols document")
+nmap_leader("ft", "<Cmd>Pick terminals<CR>", "Terminals")
 
 -- g is for 'Git'. Common usage:
 nmap_leader("gg", function()

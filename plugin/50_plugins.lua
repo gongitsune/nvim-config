@@ -115,5 +115,35 @@ end)
 later(function()
     -- mini-term.nvim: floating terminal + lazygit integration
     add({ "https://github.com/gongitsune/mini-term.nvim" })
-    require("mini-term").setup()
+    local mini_term = require("mini-term")
+    mini_term.setup()
+
+    -- `:Pick terminals`: pick one of the mini-term terminals and show it
+    MiniPick.registry.terminals = function()
+        local items = {}
+        for _, term in ipairs(mini_term.list()) do
+            if term:buf_valid() then
+                local cwd = vim.fn.fnamemodify(term.opts.cwd or "", ":~")
+                local state = term:is_running() and "" or "  [exited]"
+                local text = ("%s  %s%s"):format(term:name(), cwd, state)
+                table.insert(items, { text = text, bufnr = term.buf, term = term })
+            end
+        end
+        if #items == 0 then
+            vim.notify("No terminals", vim.log.levels.INFO)
+            return
+        end
+        return MiniPick.start({
+            source = {
+                name = "Terminals",
+                items = items,
+                choose = function(item)
+                    -- Show the terminal after the picker window has closed
+                    vim.schedule(function()
+                        item.term:show()
+                    end)
+                end,
+            },
+        })
+    end
 end)
