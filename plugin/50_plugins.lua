@@ -110,3 +110,15 @@ later(function()
     -- Overseer setup
     require("overseer").setup()
 end)
+
+later(function()
+    -- mini-term.nvim (local development plugin): floating terminal + lazygit integration
+    local mini_term_path = vim.fn.expand("~/develop/mini-term.nvim")
+    if not vim.uv.fs_stat(mini_term_path) then
+        return
+    end
+    vim.opt.runtimepath:append(mini_term_path)
+    -- Startup plugin loading is already over, so source the command definitions manually
+    vim.cmd.runtime("plugin/mini-term.lua")
+    require("mini-term").setup()
+end)

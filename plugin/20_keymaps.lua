@@ -21,7 +21,9 @@ end
 -- general keymaps
 nmap_leader("w", "<Cmd>w<CR>", "Write")
 nmap_leader("q", "<Cmd>q<CR>", "Quit")
-nmap_leader("t", "<Cmd>terminal<CR>", "Terminal")
+nmap_leader("t", function()
+    require("mini-term").toggle()
+end, "Terminal")
 
 -- overseer
 nmap_leader("r", "<Cmd>OverseerRun<CR>", "Run task")
@@ -48,6 +50,12 @@ if vim.fn.has("mac") == 1 then
 end
 
 vim.keymap.set("t", "JK", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+-- Toggle the floating terminal (also hides it from inside). Some terminals send <C-_> for <C-/>
+for _, lhs in ipairs({ "<C-/>", "<C-_>" }) do
+    vim.keymap.set({ "n", "t" }, lhs, function()
+        require("mini-term").toggle()
+    end, { desc = "Toggle terminal" })
+end
 
 -- b is Buffer
 nmap_leader("ba", "<Cmd>b#<CR>", "Alternate")
@@ -102,15 +110,9 @@ nmap_leader("fs", pick_workspace_symbols_live, "Symbols workspace (live)")
 nmap_leader("fS", '<Cmd>Pick lsp scope="document_symbol"<CR>', "Symbols document")
 
 -- g is for 'Git'. Common usage:
-nmap_leader("gg", "<Cmd>terminal lazygit<CR>a", "Lazygit")
-
-Config.new_autocmd("TermClose", "*lazygit*", function(ev)
-    vim.schedule(function()
-        if vim.api.nvim_buf_is_valid(ev.buf) then
-            MiniBufremove.delete(ev.buf)
-        end
-    end)
-end, "Close lazygit buffer on exit")
+nmap_leader("gg", function()
+    require("mini-term").lazygit()
+end, "Lazygit")
 
 -- l is for 'Language'. Common usage:
 nmap_leader("lf", '<Cmd>lua require("conform").format()<CR>', "Format")
