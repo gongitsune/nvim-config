@@ -6,6 +6,24 @@ vim.o.undofile = true -- Enable persistent undo
 vim.o.shada = "'100,<50,s10,:1000,/100,@100,h"
 vim.o.clipboard = "unnamedplus"
 
+-- Use OSC 52 when there's no local display (ssh, `herdr --remote`, etc.).
+-- Neovim never picks OSC 52 automatically while 'clipboard' is set, so it must be explicit.
+-- Paste reads the internal register: many terminals deny OSC 52 reads, which would make
+-- `p` time out. Paste from the local clipboard with the terminal's paste key instead.
+local env = vim.env
+local is_remote = env.SSH_TTY or env.SSH_CONNECTION or env.SSH_CLIENT
+if is_remote or (env.WAYLAND_DISPLAY == nil and env.DISPLAY == nil and vim.fn.has("mac") == 0) then
+    local osc52 = require("vim.ui.clipboard.osc52")
+    local function paste()
+        return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+    end
+    vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+        paste = { ["+"] = paste, ["*"] = paste },
+    }
+end
+
 -- UI
 vim.o.cmdheight = 0
 vim.o.laststatus = 3

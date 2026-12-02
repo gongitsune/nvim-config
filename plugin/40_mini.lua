@@ -22,6 +22,7 @@ end)
 later(function()
     require("mini.extra").setup()
     require("mini.bufremove").setup()
+    require("mini.trailspace").setup()
 
     local miniclue = require("mini.clue")
     miniclue.setup({
