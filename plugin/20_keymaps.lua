@@ -40,14 +40,13 @@ vim.keymap.set("i", "<C-h>", "<Left>", { desc = "Move cursor left" })
 vim.keymap.set("i", "<C-j>", "<Down>", { desc = "Move cursor down" })
 vim.keymap.set("i", "<C-k>", "<Up>", { desc = "Move cursor up" })
 vim.keymap.set("i", "<C-l>", "<Right>", { desc = "Move cursor right" })
-if vim.fn.has("mac") == 1 then
-    vim.keymap.set(
-        { "i", "n", "t", "v" },
-        "¬",
-        "<M-l>",
-        { desc = "replace macos option + l with ¬ to <M-l>", remap = true }
-    )
-end
+-- macos option + l is ¬, so we can use that to replace <M-l> with ¬
+vim.keymap.set(
+    { "i", "n", "t", "v" },
+    "¬",
+    "<M-l>",
+    { desc = "replace macos option + l with ¬ to <M-l>", remap = true }
+)
 
 vim.keymap.set("t", "JK", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 -- Toggle the floating terminal (also hides it from inside). Some terminals send <C-_> for <C-/>
